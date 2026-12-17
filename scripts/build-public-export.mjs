@@ -10,7 +10,7 @@ process.chdir(repository);
 const git = args => execFileSync('git',args,{encoding:'utf8',maxBuffer:8*1024*1024});
 const allowed = ['.gitattributes','.gitignore','README.md','docs','scripts','templates'];
 const files = git(['ls-tree','-r','--name-only','HEAD','--',...allowed]).trim().split('\n').filter(Boolean);
-const sourceTypes = /(?:\.(?:md|json|ps1|mjs|js|sh|lua|example)|\/\.gitignore|\/\.gitattributes)$/;
+const sourceTypes = /(?:\.(?:md|json|ps1|mjs|js|sh|lua|py|example)|\/\.gitignore|\/\.gitattributes)$/;
 const privateHeader = new RegExp('-{5}BEGIN(?: [A-Z0-9]+)* PRIVATE KEY-{5}');
 const realPublicKey = /ssh-(?:rsa|ed25519) [A-Za-z0-9+/]{80,}/;
 const macPattern = /\b(?:[a-f0-9]{2}:){5}[a-f0-9]{2}\b/gi;

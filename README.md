@@ -12,12 +12,10 @@ Official sources, checked **2026-12-17**:
 
 | Model | Vendor firmware/support | Manuals and observed coverage |
 | --- | --- | --- |
-| ELECOM WRC-BE94XS-B | [Official firmware download page](https://www.elecom.co.jp/support/download/network/wireless_lan/wrc-be94xs/) — lists **2.5.1**, dated 2026-10-19, ZIP containing a `.bin` image | [Vendor manual](https://www.elecom.co.jp/support/manual/network/wireless-lan/router/wrc-be/usersmanual/). Matches the owner's hardware label; this stock image was not installed or inspected here. |
-| I-O DATA WN-7T94XR | [Official product support/download entry](https://www.iodata.jp/p/247041) — the current download version could not be independently confirmed from the dynamic listing | [Current manual](https://www.iodata.jp/lib/manual/wn-7t94xr/index.html) and [1.x manual](https://www.iodata.jp/lib/manual/wn-7t94xr_fwv1/index.html). The installed and tested firmware reports **1.1.1**; the manual describes an `.exe` download extracting an `.img` image. |
+| ELECOM WRC-BE94XS-B | [Official firmware download page](https://www.elecom.co.jp/support/download/network/wireless_lan/wrc-be94xs/) lists **2.5.1**, dated 2026-10-19, as a ZIP containing a `.bin` image | [Vendor manual](https://www.elecom.co.jp/support/manual/network/wireless-lan/router/wrc-be/usersmanual/). The model matches the exterior label. The official 2.5.1 image was inspected offline. |
+| I-O DATA WN-7T94XR | [Official firmware page](https://www.iodata.jp/lib/software/w/2387.htm) lists **2.5.1**, dated 2026-10-02, and older releases. The vendor ZIPs contain `.img` images. | [Current manual](https://www.iodata.jp/lib/manual/wn-7t94xr/index.html) and [1.x manual](https://www.iodata.jp/lib/manual/wn-7t94xr_fwv1/index.html). Official 1.2.5, 2.1.3, 2.2.5 and 2.5.1 were compared with the running **1.1.1** baseline. |
 
-Vendor firmware binaries are linked rather than bundled. No pristine manufacturer 1.1.1 installer was acquired. The installed build contains brand-specific ELECOM and I-O DATA UI/backup/update branches, but two official image binaries have **not** been compared. The observed mixed hardware/software identity does not establish a supported cross-flash procedure.
-
-See [firmware sources and comparison](docs/FIRMWARE-COMPARISON.md) for the evidence boundaries and what remains to compare.
+The two **2.5.1** images share a byte-identical FIT payload, with 16 differing bytes in the vendor/model header. Every inspected release uses OpenWrt **19.07-SNAPSHOT** and Linux **5.4.213**, with different build revisions across versions. Vendor downloads are linked in the [firmware comparison](docs/FIRMWARE-COMPARISON.md), alongside archive hashes and the evidence for the running 1.1.1 baseline.
 
 ## Working state
 
@@ -33,6 +31,8 @@ See [firmware sources and comparison](docs/FIRMWARE-COMPARISON.md) for the evide
 | Storage expansion | Investigated only; **no volumes were resized** |
 
 The standard interface uses **LuCI's openwrt-19.07 branch**, assembled from official OpenWrt 19.07.10 packages for `arm_cortex-a7_neon-vfpv4`. This does not upgrade the vendor kernel or QSDK drivers.
+
+The [RAM boot checkpoint](docs/RAM-BOOT.md) records the stock U-Boot inspection, the prepared initramfs FIT, and the UART pinout and test steps. The next on-device check requires a USB-UART adapter.
 
 The RAM interface has separate files, theme, cookies, and caches, but **shares the vendor ubus/rpcd services and live configuration**. Its Wi-Fi status adapter is read-only; the whole interface is not read-only. Continue using the factory interface for Wi-Fi configuration. Standard Wi-Fi editing and associated-station accuracy were not fixed or comprehensively validated.
 
