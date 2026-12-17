@@ -1,0 +1,9 @@
+# Generic example only. No private host key or authorized key is supplied.
+# Install your own authorized public key before setting enable to 1.
+config dropbear
+ option enable '0'
+ option Interface 'lan'
+ option Port '2222'
+ option PasswordAuth '0'
+ option RootPasswordAuth '0'
+ option mdns '0'

@@ -1,0 +1,5 @@
+# Additional custom files to include in a local configuration backup.
+# Such backups can contain secrets and should remain private.
+/etc/codex-luci/
+/etc/init.d/codex-luci
+/etc/rc.d/S99codex-luci

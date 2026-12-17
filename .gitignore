@@ -1,0 +1,17 @@
+# Device backups, SSH keys, cookies, screenshots, logs, and local snapshots.
+/private/
+# Downloaded packages, vendor code, reference source, and raw research output.
+/research/
+/dist/
+# Local credentials and editor/runtime artifacts.
+.env
+.env.*
+*.pem
+*.key
+id_rsa*
+id_ed25519*
+known_hosts*
+node_modules/
+__pycache__/
+.DS_Store
+Thumbs.db
